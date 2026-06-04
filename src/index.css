@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Primary & Accents */
+  --color-brand: #3b82f6;      /* Modern Blue */
+  --color-brand-light: #60a5fa; 
+  --color-brand-glow: rgba(59, 130, 246, 0.5); /* Glow base */
+  
+  --color-success: #10b981;
+  --color-danger: #f43f5e;     /* Rose-500 for a softer but visible red */
+  --color-warning: #f59e0b;
+  
+  /* Deep Dark Theme Backgrounds */
+  --color-bg: #04070e;         /* Extremely deep navy/black */
+  --color-bg-gradient-1: #0a1122; /* Lighter navy for gradient */
+  
+  /* Surfaces & Glass */
+  --color-surface: rgba(255, 255, 255, 0.03); 
+  --color-surface-hover: rgba(255, 255, 255, 0.06);
+  --color-surface-active: rgba(255, 255, 255, 0.09);
+  
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-glow: rgba(255, 255, 255, 0.15);
+  
+  /* Typography */
+  --color-text: #ffffff;
+  --color-text-muted: #94a3b8; /* slate-400 */
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans antialiased selection:bg-brand/30 selection:text-brand-light;
+    background-image: radial-gradient(circle at top right, var(--color-bg-gradient-1), var(--color-bg));
+    background-attachment: fixed;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-surface backdrop-blur-xl border border-border rounded-[24px];
+  }
+  
+  .glass-panel-hover {
+    @apply transition-all duration-300 hover:bg-surface-hover hover:border-border-glow hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:-translate-y-1;
+  }
+  
+  .glow-button {
+    @apply relative overflow-hidden transition-all duration-300 active:scale-95;
+  }
+  
+  .glow-button::after {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 shadow-[0_0_20px_var(--color-brand)] mix-blend-screen pointer-events-none;
+  }
+  
+  .glow-button:hover::after {
+    @apply opacity-50;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .bg-surface {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+  .text-text, .text-text-muted {
+    color: black !important;
+  }
+  nav, header, button {
+    display: none !important;
+  }
+}
